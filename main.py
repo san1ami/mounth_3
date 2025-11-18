@@ -8,9 +8,11 @@ def main(page: ft.Page):
 
     task_list = ft.Column(spacing=10)
 
+    filter_type = 'all'
+
     def load_task():
         task_list.controls.clear()
-        for task_id, task_text in main_db.get_tasks():
+        for task_id, task_text, completed in main_db.get_tasks():
             task_list.controls.append(create_task_row(task_id=task_id, task_text=task_text))
         page.update()
 
